@@ -1,0 +1,154 @@
+{
+  "audit": "OSM service-road check on authenticated Geoapify routing response",
+  "audited_at_utc": "2026-12-03T16:14:53+00:00",
+  "coordinates_order": "longitude, latitude",
+  "request_counts": {
+    "original_geoapify_directions_requests": 2,
+    "additional_audit_geoapify_directions_requests": 0,
+    "additional_audit_osm_map_reads": 2
+  },
+  "method": "Checked both endpoints and the midpoint of each terminal route edge against the nearest mapped highway way within 2 meters. Matched requires an OpenStreetMap highway=service tag.",
+  "scope": "Confirms mapped service-road geometry near the station pins. Private forecourt permissions and current station availability were outside this check.",
+  "attribution": "Geoapify and © OpenStreetMap contributors",
+  "osm_attribution_url": "https://www.openstreetmap.org/copyright",
+  "stops": [
+    {
+      "opis_id": 70333,
+      "station": "KWIK STAR #932",
+      "station_pin": [
+        -93.46394,
+        41.66261
+      ],
+      "osm_map_bbox": [
+        -93.46594,
+        41.66111,
+        -93.46194,
+        41.66411
+      ],
+      "arrival": {
+        "geometry_edge": [
+          [
+            -93.463944,
+            41.662737
+          ],
+          [
+            -93.463944,
+            41.662678
+          ]
+        ],
+        "geometry_endpoint": [
+          -93.463944,
+          41.662678
+        ],
+        "endpoint_pin_offset_meters": 7.568563,
+        "geoapify_road_class": "service_other",
+        "status": "matched",
+        "osm_way_id": 1347233826,
+        "osm_way_version": 1,
+        "highway": "service",
+        "maximum_geometry_offset_meters": 0.044,
+        "osm_way_tags": {
+          "highway": "service"
+        },
+        "osm_way_url": "https://www.openstreetmap.org/way/1347233826"
+      },
+      "departure": {
+        "geometry_edge": [
+          [
+            -93.463944,
+            41.662678
+          ],
+          [
+            -93.464037,
+            41.662677
+          ]
+        ],
+        "geometry_endpoint": [
+          -93.463944,
+          41.662678
+        ],
+        "endpoint_pin_offset_meters": 7.568563,
+        "geoapify_road_class": "service_other",
+        "status": "matched",
+        "osm_way_id": 1347233820,
+        "osm_way_version": 1,
+        "highway": "service",
+        "maximum_geometry_offset_meters": 0.023,
+        "osm_way_tags": {
+          "highway": "service"
+        },
+        "osm_way_url": "https://www.openstreetmap.org/way/1347233820"
+      }
+    },
+    {
+      "opis_id": 6093,
+      "station": "ONE9 #901",
+      "station_pin": [
+        -99.381523,
+        40.692122
+      ],
+      "osm_map_bbox": [
+        -99.383523,
+        40.690622,
+        -99.379523,
+        40.693622
+      ],
+      "arrival": {
+        "geometry_edge": [
+          [
+            -99.381832,
+            40.691962
+          ],
+          [
+            -99.381501,
+            40.692089
+          ]
+        ],
+        "geometry_endpoint": [
+          -99.381501,
+          40.692089
+        ],
+        "endpoint_pin_offset_meters": 4.111593,
+        "geoapify_road_class": "service_other",
+        "status": "matched",
+        "osm_way_id": 1466557253,
+        "osm_way_version": 1,
+        "highway": "service",
+        "maximum_geometry_offset_meters": 0.016,
+        "osm_way_tags": {
+          "highway": "service",
+          "oneway": "yes"
+        },
+        "osm_way_url": "https://www.openstreetmap.org/way/1466557253"
+      },
+      "departure": {
+        "geometry_edge": [
+          [
+            -99.381501,
+            40.692089
+          ],
+          [
+            -99.380898,
+            40.692321
+          ]
+        ],
+        "geometry_endpoint": [
+          -99.381501,
+          40.692089
+        ],
+        "endpoint_pin_offset_meters": 4.111593,
+        "geoapify_road_class": "service_other",
+        "status": "matched",
+        "osm_way_id": 1466557253,
+        "osm_way_version": 1,
+        "highway": "service",
+        "maximum_geometry_offset_meters": 0.044,
+        "osm_way_tags": {
+          "highway": "service",
+          "oneway": "yes"
+        },
+        "osm_way_url": "https://www.openstreetmap.org/way/1466557253"
+      }
+    }
+  ]
+}

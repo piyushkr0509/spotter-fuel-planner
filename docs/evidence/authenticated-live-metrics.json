@@ -1,0 +1,24 @@
+{
+  "http_status": 200,
+  "http_elapsed_seconds": 15.255589,
+  "api_http_requests": 1,
+  "api_latency_ms": 15245.78,
+  "upstream_http_requests": 2,
+  "provider_requests": [
+    {
+      "request_number": 1,
+      "host": "api.geoapify.com",
+      "path": "/v1/routing",
+      "http_status": 200,
+      "elapsed_ms": 6461.56
+    },
+    {
+      "request_number": 2,
+      "host": "api.geoapify.com",
+      "path": "/v1/routing",
+      "http_status": 200,
+      "elapsed_ms": 8639.06
+    }
+  ],
+  "geometry_sha256": "5d1a1ced4c22c5a077bdd1e884d29512f685611ce31345b1844060d1e23a6c25"
+}

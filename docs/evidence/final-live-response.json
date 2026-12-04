@@ -1,0 +1,1 @@
+{"status": "provider_failure", "reason": "not_configured", "data_mode": "live", "verification": {"status": "failed", "scope": "Selected fixed-route itinerary and eligible matched stations."}, "upstream_request_count": 0, "stops": [], "legs": [], "totals": null, "latency_ms": 4.0}

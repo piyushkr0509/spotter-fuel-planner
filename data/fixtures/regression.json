@@ -1,0 +1,178 @@
+{
+  "id": "regression",
+  "title": "$110 fuel optimization regression",
+  "start": "Chicago, IL",
+  "finish": "Denver, CO",
+  "description": "Synthetic 1,000-mile model. Invented stations A and B at mile 400 and 550. Starting full buys 5 and 45 gallons for $110.",
+  "provenance": "Synthetic geometry, distances, local road classes, station IDs, and prices. Exercises optimization only. No real road-access verification.",
+  "stations": [
+    {
+      "opis_id": "A",
+      "name": "Synthetic station A",
+      "latitude": 41.006967,
+      "longitude": -94.56340540000001,
+      "price": 4,
+      "coordinate_source": "synthetic_fixture",
+      "source_id": "A",
+      "price_conflict": false
+    },
+    {
+      "opis_id": "B",
+      "name": "Synthetic station B",
+      "latitude": 40.695687750000005,
+      "longitude": -97.1428303,
+      "price": 2,
+      "coordinate_source": "synthetic_fixture",
+      "source_id": "B",
+      "price_conflict": false
+    }
+  ],
+  "routes": [
+    {
+      "points": [
+        [
+          -87.684939,
+          41.837045
+        ],
+        [
+          -104.881105,
+          39.76185
+        ]
+      ],
+      "route": {
+        "distance_miles": 1000,
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [
+                -87.684939,
+                41.837045
+              ],
+              [
+                -94.56340540000001,
+                41.006967
+              ],
+              [
+                -97.1428303,
+                40.695687750000005
+              ],
+              [
+                -104.881105,
+                39.76185
+              ]
+            ]
+          ]
+        },
+        "leg_miles": [
+          1000
+        ],
+        "source": "synthetic_model_fixture",
+        "step_miles": [
+          [
+            [
+              0,
+              1,
+              400
+            ],
+            [
+              1,
+              2,
+              150
+            ],
+            [
+              2,
+              3,
+              450
+            ]
+          ]
+        ],
+        "leg_endpoint_classes": [
+          [
+            "service",
+            "service"
+          ]
+        ]
+      }
+    },
+    {
+      "points": [
+        [
+          -87.684939,
+          41.837045
+        ],
+        [
+          -94.56340540000001,
+          41.006967
+        ],
+        [
+          -97.1428303,
+          40.695687750000005
+        ],
+        [
+          -104.881105,
+          39.76185
+        ]
+      ],
+      "route": {
+        "distance_miles": 1000,
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [
+                -87.684939,
+                41.837045
+              ],
+              [
+                -94.56340540000001,
+                41.006967
+              ]
+            ],
+            [
+              [
+                -94.56340540000001,
+                41.006967
+              ],
+              [
+                -97.1428303,
+                40.695687750000005
+              ]
+            ],
+            [
+              [
+                -97.1428303,
+                40.695687750000005
+              ],
+              [
+                -104.881105,
+                39.76185
+              ]
+            ]
+          ]
+        },
+        "leg_miles": [
+          400,
+          150,
+          450
+        ],
+        "source": "synthetic_model_fixture",
+        "step_miles": null,
+        "leg_endpoint_classes": [
+          [
+            "service",
+            "service"
+          ],
+          [
+            "service",
+            "service"
+          ],
+          [
+            "service",
+            "service"
+          ]
+        ]
+      }
+    }
+  ]
+}

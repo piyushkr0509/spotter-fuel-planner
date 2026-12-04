@@ -1,0 +1,59 @@
+{
+  "scope": "Local recorded-response stress; external routing disabled.",
+  "input_fuzz": {
+    "cases": 4009,
+    "unhandled_errors": 0,
+    "statuses": {
+      "400": 4007,
+      "503": 1,
+      "415": 1
+    },
+    "elapsed_seconds": 0.381
+  },
+  "http_load": {
+    "requests": 400,
+    "workers": 16,
+    "errors": 0,
+    "outbound_routing_http_requests": 0,
+    "elapsed_seconds": 22.451,
+    "requests_per_second": 17.82,
+    "cold_request_ms": {
+      "chicago-denver": 39.853,
+      "regression": 0.851,
+      "gap": 33.395,
+      "catalog-recorded-provider": 57.307
+    },
+    "overall": {
+      "samples": 400,
+      "median_ms": 69.826,
+      "p95_ms": 3734.388,
+      "max_ms": 4963.899
+    },
+    "workloads": {
+      "chicago-denver": {
+        "samples": 100,
+        "median_ms": 38.629,
+        "p95_ms": 231.721,
+        "max_ms": 336.797
+      },
+      "regression": {
+        "samples": 100,
+        "median_ms": 5.272,
+        "p95_ms": 198.938,
+        "max_ms": 291.816
+      },
+      "gap": {
+        "samples": 100,
+        "median_ms": 60.075,
+        "p95_ms": 218.106,
+        "max_ms": 356.529
+      },
+      "catalog-recorded-provider": {
+        "samples": 100,
+        "median_ms": 3428.967,
+        "p95_ms": 4066.218,
+        "max_ms": 4963.899
+      }
+    }
+  }
+}

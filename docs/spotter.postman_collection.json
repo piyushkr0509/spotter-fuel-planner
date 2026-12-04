@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Spotter Fuel Planner",
+    "description": "Review the Django API with repeatable, key-free scenarios. Run the application locally and use the base_url collection variable to target it.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "List demo cases",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/demo-cases"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Lists the three runnable cases', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const ids = pm.response.json().cases.map(item => item.id);",
+              "  pm.expect(ids).to.have.members(['chicago-denver', 'regression', 'gap']);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chicago to Denver | recorded road route",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/fuel-plans",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\",\n  \"finish\": \"Denver, CO\",\n  \"demo\": \"chicago-denver\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const plan = pm.response.json();",
+              "pm.test('Returns a route and multiple fuel stops', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(plan.status).to.eql('planned');",
+              "  pm.expect(plan.route.type).to.eql('FeatureCollection');",
+              "  pm.expect(plan.stops.length).to.eql(2);",
+              "  pm.expect(plan.verification.status).to.eql('fixture_verified');",
+              "});",
+              "pm.test('Recorded fixture stays within tank range and uses no upstream calls', function () {",
+              "  pm.expect(plan.data_mode).to.eql('fixture');",
+              "  pm.expect(plan.upstream_request_count).to.eql(0);",
+              "  for (const leg of plan.legs) {",
+              "    pm.expect(Number(leg.road_miles)).to.be.at.most(500);",
+              "    pm.expect(Number(leg.arrival_gallons)).to.be.at.least(0);",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Partial fuel purchases | $110 regression",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/fuel-plans",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\",\n  \"finish\": \"Denver, CO\",\n  \"demo\": \"regression\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const plan = pm.response.json();",
+              "pm.test('Buys 5 gallons, then 45 gallons, for $110', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(plan.status).to.eql('planned');",
+              "  pm.expect(plan.stops.map(stop => Number(stop.gallons_bought))).to.eql([5, 45]);",
+              "  pm.expect(Number(plan.totals.estimated_spend)).to.eql(110);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Los Angeles to Seattle | recorded coverage gap",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/fuel-plans",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Los Angeles, CA\",\n  \"finish\": \"Seattle, WA\",\n  \"demo\": \"gap\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const plan = pm.response.json();",
+              "pm.test('Keeps the recorded road route and identifies the coverage gap', function () {",
+              "  pm.response.to.have.status(422);",
+              "  pm.expect(plan.status).to.eql('no_verified_fuel_plan');",
+              "  pm.expect(plan.reason).to.eql('dataset_coverage_gap');",
+              "  pm.expect(plan.route.type).to.eql('FeatureCollection');",
+              "  pm.expect(plan.detail.to_road_mile - plan.detail.from_road_mile).to.be.above(plan.detail.available_range_miles);",
+              "  pm.expect(plan.data_mode).to.eql('fixture');",
+              "  pm.expect(plan.upstream_request_count).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
